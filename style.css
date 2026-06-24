@@ -1,0 +1,223 @@
+/* ── TOKENS ── */
+:root {
+  --verde:    #1a6b3a;
+  --verde-lt: #e8f5ed;
+  --cinza-bg: #f5f6f7;
+  --borda:    #dee2e6;
+  --texto:    #212529;
+  --muted:    #6c757d;
+  --branco:   #ffffff;
+  --ff: 'Inter', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--ff);
+  font-size: 15px;
+  color: var(--texto);
+  background: var(--branco);
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--verde);
+  padding: 16px 0;
+  border-bottom: 4px solid #135230;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.logo-block { display: flex; align-items: center; gap: 14px; }
+.logo-sigla {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255,255,255,.15);
+  border: 2px solid rgba(255,255,255,.4);
+  border-radius: 6px;
+  padding: 4px 12px;
+  letter-spacing: .06em;
+}
+.logo-text { display: flex; flex-direction: column; }
+.logo-name { font-size: .9rem; font-weight: 600; color: #fff; }
+.logo-sub  { font-size: .78rem; color: rgba(255,255,255,.75); }
+.header-badge {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--verde);
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  white-space: nowrap;
+}
+
+/* ── INTRO ── */
+.intro-section {
+  background: var(--verde-lt);
+  border-bottom: 1px solid #c3dfc9;
+  padding: 44px 0 36px;
+}
+.page-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.page-desc { color: #3a5c45; max-width: 700px; font-size: .95rem; margin: 0 0 14px; }
+.alert-est {
+  display: inline-block;
+  background: #fff8e1;
+  border: 1px solid #f0c040;
+  border-left: 4px solid #f0c040;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: .85rem;
+  color: #7a5800;
+}
+
+/* ── SEÇÕES ── */
+.content-section      { padding: 52px 0 44px; background: var(--branco); }
+.content-section.bg-alt { background: var(--cinza-bg); border-top: 1px solid var(--borda); }
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--verde);
+  margin-bottom: 4px;
+  border-left: 4px solid var(--verde);
+  padding-left: 12px;
+}
+.section-sub { color: var(--muted); font-size: .875rem; margin-bottom: 20px; padding-left: 16px; }
+
+/* ── CONTROLES DO GRÁFICO ── */
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  background: var(--cinza-bg);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+.ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+.ctrl-label { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.ctrl-select { min-width: 200px; font-size: .875rem; border-color: var(--borda); }
+.ctrl-select:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(26,107,58,.15);
+}
+.btn-verde {
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-end;
+}
+.btn-verde:hover { background: #135230; color: #fff; }
+
+/* ── GRÁFICO ── */
+.chart-box {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 20px 16px;
+  margin-bottom: 10px;
+}
+
+/* ── TABELA ── */
+.form-select { font-size: .85rem; border-color: var(--borda); }
+.form-select:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(26,107,58,.15);
+}
+.table { font-size: .875rem; background: var(--branco); }
+.table thead th {
+  background: var(--verde);
+  color: #fff;
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-color: #135230;
+}
+.table tbody tr:hover { background: var(--verde-lt); }
+.badge-curso {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: .75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tr.row-est td { color: #999; font-style: italic; }
+.est-tag {
+  font-size: .68rem;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* ── FONTE ── */
+.fonte {
+  font-size: .74rem;
+  color: var(--muted);
+  margin-top: 10px;
+  border-left: 3px solid var(--borda);
+  padding-left: 8px;
+}
+
+/* ── Q&A ── */
+.qa-list  { display: flex; flex-direction: column; gap: 18px; }
+.qa-item  {
+  background: var(--cinza-bg);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--verde);
+  border-radius: 6px;
+  padding: 18px 22px;
+}
+.qa-q { font-size: .95rem; font-weight: 700; color: var(--verde); margin-bottom: 8px; }
+.qa-a { font-size: .875rem; color: #444; margin: 0; }
+.qa-a strong { color: var(--texto); }
+
+/* ── RODAPÉ ── */
+.site-footer {
+  background: var(--verde);
+  color: rgba(255,255,255,.85);
+  padding: 28px 0;
+  font-size: .82rem;
+  text-align: center;
+}
+.site-footer p     { margin: 0 0 4px; }
+.site-footer strong { color: #fff; }
+.footer-fontes { color: rgba(255,255,255,.6); font-size: .75rem; }
+
+/* ── BTN OUTLINE ── */
+.btn-outline-secondary { font-size: .82rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 576px) {
+  .logo-name { font-size: .8rem; }
+  .header-badge { display: none; }
+  .page-title { font-size: 1.25rem; }
+  .ctrl-select { min-width: 150px; }
+}

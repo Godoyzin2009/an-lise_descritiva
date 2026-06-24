@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concorrência Vestibular UEPG</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- 1. Carrega o banco de dados ANTES do script principal -->
+  <script src="database.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo-block">
+          <span class="logo-sigla">UEPG</span>
+          <div class="logo-text">
+            <span class="logo-name">Universidade Estadual de Ponta Grossa</span>
+            <span class="logo-sub">Análise Descritiva — Concorrência no Vestibular</span>
+          </div>
+        </div>
+        <span class="header-badge">2016 – 2025</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="container">
+      <h1 class="page-title">Concorrência no Vestibular UEPG<br>por Curso (2016–2025)</h1>
+      <p class="page-desc">
+        Evolução da relação candidatos por vaga para os cursos de
+        <strong>Odontologia</strong>, <strong>Educação Física (Bacharelado)</strong>,
+        <strong>Engenharia de Software</strong> e <strong>Zootecnia</strong>.
+        Use os filtros do gráfico e da tabela para explorar os dados.
+      </p>
+    </div>
+  </section>
+
+  <!-- GRÁFICO -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Gráfico de Linha — Candidatos por Vaga por Cota</h2>
+      <p class="section-sub">
+        Selecione o <strong>curso</strong> e o <strong>período</strong> desejado.
+        Deixe o curso em branco para ver a soma de vagas de todos os cursos.
+      </p>
+
+      <!-- Controles -->
+      <div class="chart-controls">
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="grafCurso">Curso</label>
+          <select id="grafCurso" class="form-select form-select-sm ctrl-select">
+            <option value="">Todos os cursos</option>
+            <!-- preenchido pelo script.js -->
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="grafAnoInicio">Ano inicial</label>
+          <select id="grafAnoInicio" class="form-select form-select-sm ctrl-select">
+            <!-- preenchido pelo script.js -->
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="grafAnoFim">Ano final</label>
+          <select id="grafAnoFim" class="form-select form-select-sm ctrl-select">
+            <!-- preenchido pelo script.js -->
+          </select>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="lineChart"></canvas>
+      </div>
+      <p class="fonte">Fonte: CPS/UEPG — Relatórios Candidato-Vaga do Vestibular (2016–2025).
+        A distribuição de candidatos e vagas por cota (Universal, Escola Pública, Negros,
+        Negros em Escola Pública e PCD) é uma <strong>estimativa</strong>, calculada a partir
+        dos totais de candidatos e vagas de cada curso/ano com base no modelo da Lei
+        12.711/2012, e não corresponde a dados oficiais divulgados pela UEPG.</p>
+    </div>
+  </section>
+
+  <!-- TABELA -->
+  <section class="content-section bg-alt">
+    <div class="container">
+      <h2 class="section-title">Tabela de Dados</h2>
+      <p class="section-sub">
+        Campos: <strong>Ano · Curso · Candidatos · Vagas · Candidatos/Vaga · Nota Mínima · Salário Médio</strong>.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+        <select id="filtroAno" class="form-select form-select-sm" style="max-width:130px">
+          <option value="">Todos os anos</option>
+          <!-- preenchido pelo script.js -->
+        </select>
+        <select id="filtroCurso" class="form-select form-select-sm" style="max-width:250px">
+          <option value="">Todos os cursos</option>
+          <!-- preenchido pelo script.js -->
+        </select>
+        <button id="btnLimpar" class="btn btn-sm btn-outline-secondary">Limpar filtros</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Ano</th>
+              <th>Curso</th>
+              <th class="text-end">Candidatos</th>
+              <th class="text-end">Vagas</th>
+              <th class="text-end">Cand./Vaga</th>
+              <th class="text-end">Nota Mínima</th>
+              <th class="text-end">Salário Médio</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="fonte">
+        Fontes: CPS/UEPG (candidatos, vagas, notas mínimas) ·
+        CAGED/MTE e Catho (salário médio de referência).
+      </p>
+    </div>
+  </section>
+
+  <!-- QUESTÕES -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Análise Descritiva — Questões e Respostas</h2>
+      <div class="qa-list">
+
+        <div class="qa-item">
+          <h3 class="qa-q">1. Qual curso apresentou a maior concorrência média por vaga no período?</h3>
+          <p class="qa-a">
+            <strong>Engenharia de Software</strong> se destacou com a maior concorrência média,
+            com picos em 2017 (13,26), 2021 (18,20) e 2024–2025 (≈15,6 cand./vaga). A explosão
+            da demanda por tecnologia — especialmente durante e após a pandemia — e a alta
+            empregabilidade do setor explicam o crescimento constante. Em 2025, foi o segundo
+            curso mais disputado de toda a UEPG.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <h3 class="qa-q">2. Qual curso apresentou a menor concorrência?</h3>
+          <p class="qa-a">
+            <strong>Educação Física - Bacharelado</strong> e <strong>Zootecnia</strong>
+            registraram os menores índices ao longo da série, oscilando entre
+            <strong>3 e 10 cand./vaga</strong>. Em 2025, Zootecnia caiu para
+            apenas 4,81 cand./vaga, enquanto Educação Física ficou em 5,42 —
+            valores bem abaixo de Odontologia e Engenharia de Software no mesmo período.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <h3 class="qa-q">3. Como evoluiu a concorrência em Odontologia entre 2016 e 2025?</h3>
+          <p class="qa-a">
+            Odontologia teve um pico expressivo em 2017 (35,21 cand./vaga) mas caiu
+            significativamente em 2020 (10,11) com a ampliação de vagas de 23 para 45.
+            Em 2021 voltou a subir (18,47) com redução de vagas pela pandemia, estabilizando
+            em torno de 6–10 cand./vaga nos anos seguintes. Em 2025 registrou
+            <strong>9,54 cand./vaga</strong>.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <h3 class="qa-q">4. A pandemia de COVID-19 (2020–2021) impactou a concorrência?</h3>
+          <p class="qa-a">
+            Sim, de formas diferentes por curso. <strong>Engenharia de Software</strong> bateu
+            recorde em 2021 (18,20 cand./vaga) pelo interesse em tecnologia. <strong>Odontologia</strong>
+            também subiu em 2021 (18,47) com redução de vagas durante a pandemia. Em contraste,
+            <strong>Educação Física</strong> caiu em 2020–2021 por incerteza sobre aulas práticas.
+            Em geral, 2021 foi o ano de maior volatilidade em toda a série histórica.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <h3 class="qa-q">5. Existe relação entre nota mínima e candidatos por vaga?</h3>
+          <p class="qa-a">
+            Sim, há correlação positiva. Cursos com maior concorrência tendem a exigir notas
+            mais altas. <strong>Engenharia de Software</strong> em 2025 registrou nota mínima
+            de 4.706 pontos, a mais alta entre os cursos analisados, enquanto
+            <strong>Zootecnia</strong> ficou em 3.380 — o menor valor — refletindo diretamente
+            a concorrência mais baixa de 4,81 cand./vaga.
+          </p>
+        </div>
+
+        <div class="qa-item">
+          <h3 class="qa-q">6. Há relação entre salário médio e nível de concorrência?</h3>
+          <p class="qa-a">
+            A correlação é positiva e consistente. <strong>Engenharia de Software</strong>
+            (~R$ 8.000 em 2025) é o mais disputado. <strong>Odontologia</strong> (~R$ 6.000)
+            vem em seguida. <strong>Educação Física</strong> e <strong>Zootecnia</strong>, com
+            salários médios intermediários (~R$ 3.100–5.600), apresentam concorrência
+            proporcionalmente menor. Isso confirma que a perspectiva de remuneração influencia
+            diretamente o interesse dos candidatos na escolha do curso.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <strong>UEPG — Universidade Estadual de Ponta Grossa</strong> ·
+        Análise Descritiva · Vestibular 2016–2025
+      </p>
+      <p class="footer-fontes">
+        Fontes: CPS/UEPG (cps.uepg.br) ·
+        CAGED/MTE · Catho · Lei 12.711/2012 · Lei 13.146/2015
+      </p>
+    </div>
+  </footer>
+
+  <!-- 2. Carrega o script DEPOIS do database.js e do DOM -->
+  <script src="script.js"></script>
+</body>
+</html>
